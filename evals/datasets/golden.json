@@ -1,0 +1,154 @@
+[
+  {
+    "id": "create-simple-01",
+    "input": "Draw a single rectangle labeled 'Hello'",
+    "expectedCharacteristics": ["1 rectangle element with label Hello", "No arrows"],
+    "expectedKeywords": ["hello"],
+    "expect": {"nodes": 1, "edges": 0, "shapes": {"rectangle": 1}},
+    "difficulty": "simple",
+    "category": "create"
+  },
+  {
+    "id": "create-simple-02",
+    "input": "Draw a simple flowchart with Start, Process, and End boxes connected by arrows",
+    "expectedCharacteristics": [
+      "3 elements with labels Start, Process, End",
+      "2 arrows connecting them in sequence",
+      "Layout flows top to bottom",
+      "No overlapping elements"
+    ],
+    "expectedKeywords": ["start", "process", "end"],
+    "expect": {"nodes": 3, "edges": 2,
+               "paths": [["start", "process"], ["process", "end"]]},
+    "difficulty": "simple",
+    "category": "create"
+  },
+  {
+    "id": "create-simple-03",
+    "input": "Draw a diamond labeled 'Decision' with two arrows coming out of it labeled Yes and No, going to boxes 'Approve' and 'Reject'",
+    "expectedCharacteristics": [
+      "1 diamond element with label Decision",
+      "2 arrows originating from the diamond",
+      "Arrows labeled Yes and No"
+    ],
+    "expectedKeywords": ["decision", "yes", "no", "approve", "reject"],
+    "expect": {"nodes": 3, "edges": 2, "shapes": {"diamond": 1},
+               "paths": [["decision", "approve"], ["decision", "reject"]],
+               "edge_labels": ["yes", "no"]},
+    "difficulty": "simple",
+    "category": "create"
+  },
+  {
+    "id": "create-simple-04",
+    "input": "Draw two unconnected boxes: Frontend and Backend",
+    "expectedCharacteristics": ["2 rectangles", "No arrows", "Not overlapping"],
+    "expectedKeywords": ["frontend", "backend"],
+    "expect": {"nodes": 2, "edges": 0},
+    "difficulty": "simple",
+    "category": "create"
+  },
+  {
+    "id": "create-medium-01",
+    "input": "Draw the water cycle: Evaporation, Condensation, Precipitation, Collection, in a loop",
+    "expectedCharacteristics": ["4 nodes", "4 arrows forming a closed cycle", "Circular layout"],
+    "expectedKeywords": ["evaporation", "condensation", "precipitation", "collection"],
+    "expect": {"nodes": 4, "edges": 4, "is_cycle": true},
+    "difficulty": "medium",
+    "category": "create"
+  },
+  {
+    "id": "create-medium-02",
+    "input": "Draw an org chart: CEO manages CTO and CFO. CTO manages Dev Team and QA Team",
+    "expectedCharacteristics": ["5 nodes", "4 arrows", "Tree shape, CEO on top"],
+    "expectedKeywords": ["ceo", "cto", "cfo", "dev", "qa"],
+    "expect": {"nodes": 5, "edges": 4,
+               "paths": [["ceo", "cto"], ["ceo", "cfo"], ["cto", "dev"], ["cto", "qa"]]},
+    "difficulty": "medium",
+    "category": "create"
+  },
+  {
+    "id": "create-medium-03",
+    "input": "Draw a web architecture: Browser calls API Server; API Server reads from Database and Cache",
+    "expectedCharacteristics": ["4 nodes", "3 arrows", "Database may be ellipse or rectangle"],
+    "expectedKeywords": ["browser", "api", "database", "cache"],
+    "expect": {"nodes": 4, "edges": 3,
+               "paths": [["browser", "api"], ["api", "database"], ["api", "cache"]]},
+    "difficulty": "medium",
+    "category": "create"
+  },
+  {
+    "id": "create-medium-04",
+    "input": "یک فلوچارت ثبت سفارش رسم کن: شروع، انتخاب محصول، پرداخت، آیا پرداخت موفق بود؟ اگر بله ارسال سفارش و پایان",
+    "expectedCharacteristics": ["Persian labels preserved", "1 diamond for the question", "Text fits inside boxes"],
+    "expectedKeywords": ["شروع", "پرداخت", "ارسال", "پایان"],
+    "expect": {"nodes": {"min": 5, "max": 7}, "shapes": {"diamond": 1},
+               "paths": [["شروع", "انتخاب"], ["ارسال", "پایان"]]},
+    "difficulty": "medium",
+    "category": "create-fa"
+  },
+  {
+    "id": "layout-stress-01",
+    "input": "Draw a login flowchart: Start, Enter Credentials, Valid? decision. If yes go to Dashboard, if no show Error and go back to Enter Credentials",
+    "expectedCharacteristics": ["Contains a back edge (loop)", "Back arrow must not cross through other boxes"],
+    "expectedKeywords": ["start", "credentials", "valid", "dashboard", "error"],
+    "expect": {"nodes": 5, "edges": 5, "shapes": {"diamond": 1},
+               "paths": [["error", "credentials"]]},
+    "difficulty": "complex",
+    "category": "layout-stress"
+  },
+  {
+    "id": "layout-stress-02",
+    "input": "Draw a CI pipeline: Commit -> Build -> Test -> Deploy. Commit also directly triggers Lint, and Lint goes to Deploy",
+    "expectedCharacteristics": ["Edges that skip levels", "No arrow crosses a box"],
+    "expectedKeywords": ["commit", "build", "test", "deploy", "lint"],
+    "expect": {"nodes": 5, "edges": 5,
+               "paths": [["commit", "lint"], ["lint", "deploy"]]},
+    "difficulty": "complex",
+    "category": "layout-stress"
+  },
+  {
+    "id": "layout-stress-03",
+    "input": "Draw a flowchart with steps: 'Upload the CSV file from the user dashboard', 'Validate every row against the JSON schema', 'Save valid rows into PostgreSQL'",
+    "expectedCharacteristics": ["Long labels", "Text fully inside boxes", "No overlap"],
+    "expectedKeywords": ["upload", "validate", "save"],
+    "expect": {"nodes": 3, "edges": 2},
+    "difficulty": "complex",
+    "category": "layout-stress"
+  },
+  {
+    "id": "layout-stress-04",
+    "input": "Draw an API Gateway connected to 8 services: Auth, Users, Orders, Payments, Inventory, Shipping, Notifications, Analytics",
+    "expectedCharacteristics": ["Wide fan-out", "9 nodes", "8 arrows", "No overlap"],
+    "expectedKeywords": ["gateway", "auth", "payments", "analytics"],
+    "expect": {"nodes": 9, "edges": 8},
+    "difficulty": "complex",
+    "category": "layout-stress"
+  },
+  {
+    "id": "edge-case-01",
+    "input": "Draw a state 'Retry' that loops back to itself",
+    "expectedCharacteristics": ["Self-loop edge is visible or handled gracefully"],
+    "expectedKeywords": ["retry"],
+    "expect": {"nodes": 1, "edges": {"min": 0, "max": 1}},
+    "difficulty": "medium",
+    "category": "edge-case"
+  },
+  {
+    "id": "edge-case-02",
+    "input": "Draw a Load Balancer connected to two boxes both named 'Server'",
+    "expectedCharacteristics": ["Duplicate labels but unique ids", "3 nodes", "2 arrows"],
+    "expectedKeywords": ["load balancer", "server"],
+    "expect": {"nodes": 3, "edges": 2},
+    "difficulty": "medium",
+    "category": "edge-case"
+  },
+  {
+    "id": "edge-case-03",
+    "input": "Draw a diagram",
+    "expectedCharacteristics": ["Vague request: valid JSON, no crash"],
+    "expectedKeywords": [],
+    "expect": {"nodes": {"min": 0, "max": 10}},
+    "difficulty": "simple",
+    "category": "edge-case"
+  }
+]

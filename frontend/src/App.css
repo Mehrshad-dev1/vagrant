@@ -1,0 +1,271 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+
+:root {
+  --panel: rgba(255, 255, 255, 0.82);
+  --panel-solid: #ffffff;
+  --border: rgba(255, 255, 255, 0.55);
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #6366f1;
+  --primary-2: #8b5cf6;
+  --bot-bubble: #f3f4fb;
+  --radius: 18px;
+  --shadow: 0 20px 50px rgba(30, 27, 75, 0.25);
+}
+
+/* ---------- Reset: خنثی‌سازی استایل‌های پیش‌فرض Vite ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: #1e1b4b; /* رنگ پشتیبان تا گرادیان لود شود */
+}
+
+body {
+  display: block;          /* خنثی کردن display:flex پیش‌فرض Vite */
+  place-items: normal;
+  min-width: 0;
+  font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.45), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.45), transparent 45%),
+    linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  max-width: none;         /* خنثی کردن max-width:1280px */
+  text-align: initial;
+}
+
+/* ---------- چیدمان کلی: تمام عرض صفحه ---------- */
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 18px;
+  width: 100%;
+  height: 100vh;
+  padding: 18px;
+}
+
+.canvas-area {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--panel-solid);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ---------- پنل چت (شیشه‌ای) ---------- */
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+}
+
+.chat-header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35);
+  animation: pulse 2s infinite;
+}
+
+/* ---------- پیام‌ها ---------- */
+.messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: fade-in 0.25s ease;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background: var(--bot-bubble);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.message.error {
+  align-self: center;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  font-size: 14px;
+}
+
+.empty-state {
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  line-height: 2;
+  border: 2px dashed #d4d4f7;
+  border-radius: var(--radius);
+}
+
+/* ---------- نشانگر «در حال نوشتن» ---------- */
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+/* ---------- ورودی ---------- */
+.chat-input {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.chat-input textarea {
+  flex: 1;
+  max-height: 140px;
+  padding: 11px 14px;
+  border: 1px solid #dcdcf0;
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  color: var(--text);
+  resize: none;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.chat-input textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+.chat-input button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+  transition: transform 0.1s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.chat-input button:hover:not(:disabled) {
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.5);
+  transform: translateY(-1px);
+}
+
+.chat-input button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.chat-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- اسکرول‌بار ---------- */
+.messages::-webkit-scrollbar { width: 6px; }
+.messages::-webkit-scrollbar-thumb {
+  background: #c7c7ea;
+  border-radius: 3px;
+}
+
+/* ---------- موبایل و تبلت ---------- */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+/* ---------- انیمیشن‌ها ---------- */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35); }
+  50%      { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.1); }
+}
